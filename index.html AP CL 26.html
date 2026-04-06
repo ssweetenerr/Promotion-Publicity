@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suite CL / AP 2025-2026</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Gilroy:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Gilroy', sans-serif; }
+    html, body { height: 100%; width: 100%; margin: 0; padding: 0; }
+    .app-wrapper { height: 100%; width: 100%; display: flex; overflow: hidden; }
+    .main-content { flex: 1; overflow-y: auto; }
+
+    .gradient-card { background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%); backdrop-filter: blur(10px); }
+    .stat-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+    .stat-card { transition: all 0.3s ease; }
+    .chart-container { position: relative; height: 120px; }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-in { animation: fadeInUp 0.6s ease forwards; }
+    .animate-delay-1 { animation-delay: 0.1s; }
+    .animate-delay-2 { animation-delay: 0.2s; }
+    .animate-delay-3 { animation-delay: 0.3s; }
+    .animate-delay-4 { animation-delay: 0.4s; }
+    .animate-delay-5 { animation-delay: 0.5s; }
+    .animate-delay-6 { animation-delay: 0.6s; }
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full w-full m-0 p-0">
+  <div class="app-wrapper">
+   <div class="main-content" style="background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 50%, #d1d5db 100%);">
+    <header class="px-4 pt-4 pb-2">
+     <div class="max-w-7xl mx-auto">
+      <div class="flex items-center justify-between gap-4">
+       <div class="flex items-center gap-3">
+        <div>
+         <h1 id="dashboard-title" class="text-xl font-bold mb-1" style="color: #1f2937;">Uso suite CL / AP 2025 – 2026</h1>
+         <div class="flex items-center gap-2 text-xs">
+          <p style="color: #374151;">Clausura | enero – junio</p><span class="text-gray-300">•</span>
+          <p style="color: #374151;">Apertura | julio – diciembre</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </header>
+    <main class="px-4 pb-4">
+     <div class="max-w-7xl mx-auto space-y-2">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+       <div class="stat-card gradient-card rounded-xl p-2.5 opacity-0 animate-in animate-delay-1">
+        <div class="flex items-start justify-between gap-2">
+         <div class="flex-1">
+          <p id="kpi-partidos-label" class="text-gray-500 text-xs font-medium mb-0.5" style="font-family: 'Gilroy', sans-serif; font-size: 10px;">Partidos locales</p>
+          <p id="kpi-partidos-value" class="font-bold" style="color: #2563eb; font-family: 'Gilroy', sans-serif; font-size: 48px; line-height: 1; text-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);">≈ 54</p>
+         </div>
+         <div class="rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(6, 182, 212, 0.2); font-size: 16px; width: 28px; height: 28px;">
+          ⚽
+         </div>
+        </div>
+        <div class="mt-1.5 pt-1.5 border-t border-gray-100 space-y-0.5">
+         <div class="flex items-center justify-between text-xs">
+          <span class="text-gray-600" style="font-family: 'Gilroy', sans-serif; font-size: 9px;">Rayadas</span> <span id="kpi-rayadas" class="font-bold" style="color: #ec4899; font-family: 'Gilroy', sans-serif; font-size: 10px;">≈ 27</span>
+         </div>
+         <div class="flex items-center justify-between text-xs">
+          <span class="text-gray-600" style="font-family: 'Gilroy', sans-serif; font-size: 9px;">Rayados</span> <span id="kpi-rayados" class="font-bold" style="color: #2563eb; font-family: 'Gilroy', sans-serif; font-size: 10px;">≈ 25</span>
+         </div>
+         <div class="flex items-center justify-between text-xs">
+          <span class="text-gray-600" style="font-family: 'Gilroy', sans-serif; font-size: 9px;">FIFA</span> <span id="kpi-fifa" class="font-bold" style="color: #9333ea; font-family: 'Gilroy', sans-serif; font-size: 10px;">2</span>
+         </div>
+        </div>
+       </div>
+       <div class="stat-card gradient-card rounded-xl p-2.5 opacity-0 animate-in animate-delay-2">
+        <div class="flex items-start justify-between gap-2">
+         <div class="flex-1">
+          <p id="kpi-col-acomp-label" class="text-gray-500 text-xs font-medium mb-0.5" style="font-family: 'Gilroy', sans-serif; font-size: 10px;">Colaboradores</p>
+          <p id="kpi-col-acomp-value" class="font-bold" style="color: #f97316; font-family: 'Gilroy', sans-serif; font-size: 48px; line-height: 1; text-shadow: 0 2px 8px rgba(249, 115, 22, 0.3);">74</p>
+         </div>
+         <div class="rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(249, 115, 22, 0.2); font-size: 16px; width: 28px; height: 28px;">
+          👥
+         </div>
+        </div>
+        <div class="mt-1.5 pt-1.5 border-t border-gray-100 space-y-0.5">
+         <div class="flex items-center justify-between text-xs">
+          <span class="text-gray-600" style="font-family: 'Gilroy', sans-serif; font-size: 9px;">Uso total de suite</span> <span id="kpi-unicos-col" class="font-bold" style="color: #f97316; font-family: 'Gilroy', sans-serif; font-size: 10px;">215 veces</span>
+         </div>
+        </div>
+       </div>
+       <div class="stat-card gradient-card rounded-xl p-2.5 opacity-0 animate-in animate-delay-3">
+        <div class="flex items-start justify-between gap-2 mb-2">
+         <div class="flex-1">
+          <p id="kpi-cli-acomp-label" class="text-gray-500 text-xs font-medium mb-0.5" style="font-family: 'Gilroy', sans-serif; font-size: 10px;">Clientes</p>
+          <p id="kpi-cli-acomp-value" class="font-bold" style="color: #9333ea; font-family: 'Gilroy', sans-serif; font-size: 48px; line-height: 1; text-shadow: 0 2px 8px rgba(147, 51, 234, 0.3);">21</p>
+         </div>
+         <div class="rounded-lg flex items-center justify-center flex-shrink-0" style="background: rgba(147, 51, 234, 0.2); font-size: 16px; width: 28px; height: 28px;">
+          🏢
+         </div>
+        </div>
+        <div id="clientes-legend" style="padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.05);"></div>
+       </div>
+      </div>
+      <div class="gradient-card rounded-xl p-3 opacity-0 animate-in animate-delay-4">
+       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <h3 class="text-xs font-semibold" style="color: #1f2937; font-family: 'Gilroy', sans-serif;">👥 Colaboradores por área (74)</h3>
+       </div>
+       <div id="areas-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 8px; width: 100%; padding-bottom: 12px;"></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-2">
+       <div class="gradient-card rounded-xl p-3 opacity-0 animate-in animate-delay-5">
+        <h3 class="text-xs font-semibold mb-3" style="color: #1f2937; font-family: 'Gilroy', sans-serif;">📊 Planos por gerencia</h3>
+        <div id="planosChartContainer" style="display: none;">
+         <div style="display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: flex-start;">
+          <div class="chart-container" style="height: 140px; width: 140px;">
+           <canvas id="planosChart"></canvas>
+          </div>
+          <div id="planos-ranking" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 140px; padding-right: 4px;"></div>
+         </div>
+        </div>
+        <div id="planosNoData" style="text-align: center; padding: 20px; color: #9ca3af; font-size: 12px;">
+         Sin datos disponibles
+        </div>
+       </div>
+       <div class="gradient-card rounded-xl p-3 opacity-0 animate-in animate-delay-6">
+        <h3 class="text-xs font-semibold mb-3" style="color: #1f2937; font-family: 'Gilroy', sans-serif;">📊 Largos por gerencia</h3>
+        <div id="largosChartContainer" style="display: none;">
+         <div style="display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: flex-start;">
+          <div class="chart-container" style="height: 140px; width: 140px;">
+           <canvas id="largosChart"></canvas>
+          </div>
+          <div id="largos-ranking" style="display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 140px; padding-right: 4px;"></div>
+         </div>
+        </div>
+        <div id="largosNoData" style="text-align: center; padding: 20px; color: #9ca3af; font-size: 12px;">
+         Sin datos disponibles
+        </div>
+       </div>
+      </div>
+      <div class="gradient-card rounded-xl p-4 opacity-0 animate-in animate-delay-4">
+       <h3 id="clientes-title" class="text-sm font-semibold mb-1" style="color: #1f2937; font-family: 'Gilroy', sans-serif;">📊 Detalle volumen por cliente (21 clientes)</h3>
+       <p style="font-size: 11px; color: #6b7280; margin-bottom: 12px; font-style: italic;">Datos acumulados al cierre de 2025</p>
+       <div id="clientes-ancla-grid" class="w-full"></div>
+       <div id="clientes-accordion" style="margin-top: 16px;"></div>
+       <div id="clientes-extra" style="margin-top: 12px;"></div>
+      </div>
+     </div>
+    </main>
+   </div>
+  </div>
+  <script>
+    let planosChart, largosChart, colaboradoresChart;
+
+    const clientesAncla = [
+      { nombre: 'Prolamsa', volumen: 136, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Galvasid', volumen: 128, tipo: 'Planos', gerencia: 'Metal Processors' },
+      { nombre: 'Perfiles LM', volumen: 107, tipo: 'Planos', gerencia: 'Metal Processors' },
+      { nombre: 'Fortacero', volumen: 30, tipo: 'Planos', gerencia: 'Distrib North&Pr2' },
+      { nombre: 'Lámina y Placa', volumen: 26, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'ABX', volumen: 26, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Aceromex', volumen: 20, tipo: 'Planos', gerencia: 'Distrib North&Pr2' },
+      { nombre: 'Papalotes Felizardo', volumen: 43, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Steel Park', volumen: 9, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Nacional Ferretera', volumen: 7.4, tipo: 'Largos', gerencia: 'Industria' },
+      { nombre: 'BR Taller', volumen: 7, tipo: 'Planos', gerencia: 'Auto&Ind Serv Cen' },
+      { nombre: 'Galvaprime', volumen: 4, tipo: 'Planos', gerencia: 'Auto&Ind Serv Cen' },
+      { nombre: 'Ladesa', volumen: 3, tipo: 'Planos', gerencia: 'Auto&Ind Serv Cen' },
+      { nombre: 'Aceros Innova', volumen: 3, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Qualisteel', volumen: 3, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Stucki de México', volumen: 2, tipo: 'Planos', gerencia: 'Gral. Manufactur' },
+      { nombre: 'Más Construcción', volumen: 26.7, tipo: 'Largos', gerencia: 'Norte' },
+      { nombre: 'Ditassa', volumen: 0.9, tipo: 'Largos', gerencia: 'Metro Centro' },
+      { nombre: 'Steel Warehouse', volumen: 0, tipo: 'Planos', gerencia: 'Auto&Ind Serv Cen' },
+      { nombre: 'Double Steel', volumen: 0, tipo: 'Planos', gerencia: 'Distrib North&Pr1' },
+      { nombre: 'Láminas del Norte', volumen: 0, tipo: 'Planos', gerencia: 'Distrib North&Pr1' }
+    ];
+
+    const coloresGrafico = ['#ff3d00', '#0072ce', '#460a78', '#be2689', '#e63c41', '#f58746'];
+
+    // Datos de colaboradores por área
+    const areasData = [
+      { area: 'Comercial', eventos: 68 },
+      { area: 'Supply Chain', eventos: 51 },
+      { area: 'Compras', eventos: 30 },
+      { area: 'Finanzas', eventos: 28 },
+      { area: 'Servicio técnico', eventos: 10 },
+      { area: 'Forensic', eventos: 9 },
+      { area: 'Legal', eventos: 9 },
+      { area: 'Comercio exterior', eventos: 5 },
+      { area: 'Estrategia', eventos: 5 },
+      { area: 'Recursos Humanos', eventos: 4 },
+      { area: 'Auditoría', eventos: 2 },
+      { area: 'CMO', eventos: 2 },
+      { area: 'CEO', eventos: 2 }
+    ];
+
+    function renderClientesGrid() {
+      const container = document.getElementById('clientes-ancla-grid');
+      container.innerHTML = '';
+      
+      const sortedClientes = [...clientesAncla].sort((a, b) => b.volumen - a.volumen);
+      const topClientes = sortedClientes.slice(0, 5);
+      const middleClientes = sortedClientes.slice(5, 18);
+      const extraClientes = sortedClientes.slice(18);
+      
+      const coloresVibrantes = coloresGrafico.slice(0, 26);
+      
+      // Renderizar solo los top 5 clientes en grid
+      topClientes.forEach((cliente, index) => {
+        const div = document.createElement('div');
+        const color = coloresVibrantes[index % coloresVibrantes.length];
+        const rank = index + 1;
+        
+        div.className = 'rounded-lg transition-all hover:shadow-md hover:scale-105 cursor-pointer shadow-sm';
+        div.style.background = `linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%)`;
+        div.style.display = 'grid';
+        div.style.gridTemplateColumns = '40px 1fr 60px';
+        div.style.alignItems = 'center';
+        div.style.padding = '12px';
+        div.style.border = `1px solid rgba(0,0,0,0.05)`;
+        div.style.backdropFilter = 'blur(10px)';
+        div.style.position = 'relative';
+        div.style.overflow = 'hidden';
+        div.style.minHeight = '70px';
+        div.style.marginBottom = '10px';
+        
+        // Gradient bar on the left
+        const gradientBar = document.createElement('div');
+        gradientBar.style.position = 'absolute';
+        gradientBar.style.left = '0';
+        gradientBar.style.top = '0';
+        gradientBar.style.bottom = '0';
+        gradientBar.style.width = '4px';
+        gradientBar.style.background = `linear-gradient(180deg, ${color}, ${color}dd)`;
+        div.appendChild(gradientBar);
+        
+        // Ranking badge
+        const rankBadge = document.createElement('div');
+        rankBadge.style.display = 'flex';
+        rankBadge.style.alignItems = 'center';
+        rankBadge.style.justifyContent = 'center';
+        rankBadge.style.width = '40px';
+        rankBadge.style.height = '40px';
+        rankBadge.style.borderRadius = '8px';
+        rankBadge.style.background = `linear-gradient(135deg, ${color}22, ${color}11)`;
+        rankBadge.style.border = `1.5px solid ${color}40`;
+        rankBadge.style.flexShrink = '0';
+        rankBadge.style.position = 'relative';
+        rankBadge.style.zIndex = '1';
+        rankBadge.style.marginLeft = '0';
+        
+        const rankText = document.createElement('span');
+        rankText.style.fontSize = '18px';
+        rankText.style.fontWeight = '800';
+        rankText.style.color = color;
+        rankText.style.letterSpacing = '-0.5px';
+        rankText.textContent = `#${rank}`;
+        rankBadge.appendChild(rankText);
+        div.appendChild(rankBadge);
+        
+        // Content section
+        const contentDiv = document.createElement('div');
+        contentDiv.style.flex = '1';
+        contentDiv.style.minWidth = '0';
+        contentDiv.style.position = 'relative';
+        contentDiv.style.zIndex = '1';
+        contentDiv.style.paddingLeft = '12px';
+        contentDiv.style.paddingRight = '8px';
+        
+        const nameDiv = document.createElement('div');
+        nameDiv.style.fontSize = '14px';
+        nameDiv.style.fontWeight = '700';
+        nameDiv.style.color = '#1f2937';
+        nameDiv.style.marginBottom = '3px';
+        nameDiv.style.whiteSpace = 'nowrap';
+        nameDiv.style.overflow = 'hidden';
+        nameDiv.style.textOverflow = 'ellipsis';
+        nameDiv.textContent = cliente.nombre;
+        contentDiv.appendChild(nameDiv);
+        
+        const detailsDiv = document.createElement('div');
+        detailsDiv.style.fontSize = '11px';
+        detailsDiv.style.color = '#6b7280';
+        detailsDiv.style.fontWeight = '500';
+        detailsDiv.style.whiteSpace = 'nowrap';
+        detailsDiv.style.overflow = 'hidden';
+        detailsDiv.style.textOverflow = 'ellipsis';
+        detailsDiv.textContent = `${cliente.tipo} • ${cliente.gerencia}`;
+        contentDiv.appendChild(detailsDiv);
+        
+        div.appendChild(contentDiv);
+        
+        // Volume section
+        const volumeDiv = document.createElement('div');
+        volumeDiv.style.textAlign = 'center';
+        volumeDiv.style.flexShrink = '0';
+        volumeDiv.style.position = 'relative';
+        volumeDiv.style.zIndex = '1';
+        volumeDiv.style.display = 'flex';
+        volumeDiv.style.flexDirection = 'column';
+        volumeDiv.style.alignItems = 'center';
+        volumeDiv.style.justifyContent = 'center';
+        volumeDiv.style.minWidth = '70px';
+        volumeDiv.style.paddingRight = '0';
+        
+        const volumeValue = document.createElement('div');
+        volumeValue.style.fontSize = '26px';
+        volumeValue.style.fontWeight = '950';
+        volumeValue.style.color = color;
+        volumeValue.style.lineHeight = '1';
+        volumeValue.style.letterSpacing = '-0.5px';
+        volumeValue.style.textShadow = `0 2px 8px ${color}80`;
+        volumeValue.style.marginBottom = '0px';
+        volumeValue.textContent = cliente.volumen;
+        volumeDiv.appendChild(volumeValue);
+        
+        const volumeUnit = document.createElement('div');
+        volumeUnit.style.fontSize = '13px';
+        volumeUnit.style.color = color;
+        volumeUnit.style.marginTop = '2px';
+        volumeUnit.style.fontWeight = '900';
+        volumeUnit.style.letterSpacing = '0.5px';
+        volumeUnit.textContent = 'kt';
+        volumeDiv.appendChild(volumeUnit);
+        
+        div.appendChild(volumeDiv);
+        
+        container.appendChild(div);
+      });
+
+      // Renderizar acordeón para los clientes 6-21 + los 3 últimos
+      const accordionContainer = document.getElementById('clientes-accordion');
+      accordionContainer.innerHTML = '';
+
+      const allMiddleClientes = [...middleClientes, ...extraClientes];
+
+      if (allMiddleClientes.length > 0) {
+        const accordionDiv = document.createElement('div');
+        accordionDiv.style.marginTop = '12px';
+
+        const headerDiv = document.createElement('div');
+        headerDiv.style.padding = '12px';
+        headerDiv.style.background = 'rgba(59, 130, 246, 0.05)';
+        headerDiv.style.border = '1px solid rgba(59, 130, 246, 0.2)';
+        headerDiv.style.borderRadius = '8px';
+        headerDiv.style.cursor = 'pointer';
+        headerDiv.style.display = 'flex';
+        headerDiv.style.alignItems = 'center';
+        headerDiv.style.justifyContent = 'space-between';
+        headerDiv.style.transition = 'all 0.3s ease';
+        headerDiv.style.userSelect = 'none';
+
+        const titleSpan = document.createElement('span');
+        titleSpan.style.fontSize = '12px';
+        titleSpan.style.fontWeight = '600';
+        titleSpan.style.color = '#2563eb';
+        titleSpan.textContent = `📊 Otros clientes (${allMiddleClientes.length})`;
+
+        const chevronSpan = document.createElement('span');
+        chevronSpan.style.fontSize = '14px';
+        chevronSpan.style.transition = 'transform 0.3s ease';
+        chevronSpan.textContent = '▼';
+
+        headerDiv.appendChild(titleSpan);
+        headerDiv.appendChild(chevronSpan);
+
+        const contentDiv = document.createElement('div');
+        contentDiv.style.maxHeight = '0';
+        contentDiv.style.overflow = 'hidden';
+        contentDiv.style.transition = 'max-height 0.3s ease';
+        contentDiv.style.marginTop = '0';
+
+        let isOpen = false;
+
+        headerDiv.addEventListener('click', () => {
+          isOpen = !isOpen;
+          contentDiv.style.maxHeight = isOpen ? (allMiddleClientes.length * 85 + 20) + 'px' : '0';
+          chevronSpan.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+          headerDiv.style.background = isOpen ? 'rgba(59, 130, 246, 0.1)' : 'rgba(59, 130, 246, 0.05)';
+          headerDiv.style.borderTop = isOpen ? '1px solid rgba(0,0,0,0.1)' : '1px solid rgba(59, 130, 246, 0.2)';
+          accordionDiv.style.borderTop = isOpen ? '1px solid rgba(0,0,0,0.1)' : 'none';
+          accordionDiv.style.paddingTop = isOpen ? '12px' : '0';
+        });
+
+        // Renderizar items dentro del acordeón
+        const itemsContainerDiv = document.createElement('div');
+        itemsContainerDiv.style.padding = '12px';
+
+        allMiddleClientes.forEach((cliente, index) => {
+          const color = coloresVibrantes[(index + 5) % coloresVibrantes.length];
+          const rank = index + 6;
+
+          const itemDiv = document.createElement('div');
+          itemDiv.className = 'rounded-lg transition-all hover:shadow-md cursor-pointer';
+          itemDiv.style.background = `linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.85) 100%)`;
+          itemDiv.style.display = 'grid';
+          itemDiv.style.gridTemplateColumns = '40px 1fr 60px';
+          itemDiv.style.alignItems = 'center';
+          itemDiv.style.padding = '12px';
+          itemDiv.style.border = `1px solid rgba(0,0,0,0.05)`;
+          itemDiv.style.position = 'relative';
+          itemDiv.style.overflow = 'hidden';
+          itemDiv.style.minHeight = '70px';
+          itemDiv.style.marginBottom = '8px';
+
+          // Gradient bar
+          const gradientBar = document.createElement('div');
+          gradientBar.style.position = 'absolute';
+          gradientBar.style.left = '0';
+          gradientBar.style.top = '0';
+          gradientBar.style.bottom = '0';
+          gradientBar.style.width = '4px';
+          gradientBar.style.background = `linear-gradient(180deg, ${color}, ${color}dd)`;
+          itemDiv.appendChild(gradientBar);
+
+          // Ranking badge
+          const rankBadge = document.createElement('div');
+          rankBadge.style.display = 'flex';
+          rankBadge.style.alignItems = 'center';
+          rankBadge.style.justifyContent = 'center';
+          rankBadge.style.width = '40px';
+          rankBadge.style.height = '40px';
+          rankBadge.style.borderRadius = '8px';
+          rankBadge.style.background = `linear-gradient(135deg, ${color}22, ${color}11)`;
+          rankBadge.style.border = `1.5px solid ${color}40`;
+          rankBadge.style.flexShrink = '0';
+          rankBadge.style.position = 'relative';
+          rankBadge.style.zIndex = '1';
+
+          const rankText = document.createElement('span');
+          rankText.style.fontSize = '18px';
+          rankText.style.fontWeight = '800';
+          rankText.style.color = color;
+          rankText.style.letterSpacing = '-0.5px';
+          rankText.textContent = `#${rank}`;
+          rankBadge.appendChild(rankText);
+          itemDiv.appendChild(rankBadge);
+
+          // Content
+          const contentInner = document.createElement('div');
+          contentInner.style.flex = '1';
+          contentInner.style.minWidth = '0';
+          contentInner.style.position = 'relative';
+          contentInner.style.zIndex = '1';
+          contentInner.style.paddingLeft = '12px';
+          contentInner.style.paddingRight = '8px';
+
+          const nameDiv = document.createElement('div');
+          nameDiv.style.fontSize = '14px';
+          nameDiv.style.fontWeight = '700';
+          nameDiv.style.color = '#1f2937';
+          nameDiv.style.marginBottom = '3px';
+          nameDiv.style.whiteSpace = 'nowrap';
+          nameDiv.style.overflow = 'hidden';
+          nameDiv.style.textOverflow = 'ellipsis';
+          nameDiv.textContent = cliente.nombre;
+          contentInner.appendChild(nameDiv);
+
+          const detailsDiv = document.createElement('div');
+          detailsDiv.style.fontSize = '11px';
+          detailsDiv.style.color = '#6b7280';
+          detailsDiv.style.fontWeight = '500';
+          detailsDiv.style.whiteSpace = 'nowrap';
+          detailsDiv.style.overflow = 'hidden';
+          detailsDiv.style.textOverflow = 'ellipsis';
+          detailsDiv.textContent = `${cliente.tipo} • ${cliente.gerencia}`;
+          contentInner.appendChild(detailsDiv);
+
+          itemDiv.appendChild(contentInner);
+
+          // Volume
+          const volumeDiv = document.createElement('div');
+          volumeDiv.style.textAlign = 'center';
+          volumeDiv.style.flexShrink = '0';
+          volumeDiv.style.position = 'relative';
+          volumeDiv.style.zIndex = '1';
+          volumeDiv.style.display = 'flex';
+          volumeDiv.style.flexDirection = 'column';
+          volumeDiv.style.alignItems = 'center';
+          volumeDiv.style.justifyContent = 'center';
+          volumeDiv.style.minWidth = '70px';
+
+          const volumeValue = document.createElement('div');
+          volumeValue.style.fontSize = '26px';
+          volumeValue.style.fontWeight = '950';
+          volumeValue.style.color = color;
+          volumeValue.style.lineHeight = '1';
+          volumeValue.style.letterSpacing = '-0.5px';
+          volumeValue.style.textShadow = `0 2px 8px ${color}80`;
+          volumeValue.textContent = cliente.volumen;
+          volumeDiv.appendChild(volumeValue);
+
+          const volumeUnit = document.createElement('div');
+          volumeUnit.style.fontSize = '13px';
+          volumeUnit.style.color = color;
+          volumeUnit.style.marginTop = '2px';
+          volumeUnit.style.fontWeight = '900';
+          volumeUnit.style.letterSpacing = '0.5px';
+          volumeUnit.textContent = 'kt';
+          volumeDiv.appendChild(volumeUnit);
+
+          itemDiv.appendChild(volumeDiv);
+          itemsContainerDiv.appendChild(itemDiv);
+        });
+
+        contentDiv.appendChild(itemsContainerDiv);
+        accordionDiv.appendChild(headerDiv);
+        accordionDiv.appendChild(contentDiv);
+        accordionContainer.appendChild(accordionDiv);
+      }
+
+      // Limpiar sección separada
+      const extraContainer = document.getElementById('clientes-extra');
+      extraContainer.innerHTML = '';
+    }
+
+    function updateCharts() {
+      updatePlanosChart();
+      updateLargosChart();
+      updateColaboradoresChart();
+    }
+
+    function updatePlanosChart() {
+      const ctx = document.getElementById('planosChart');
+      if (!ctx) return;
+      
+      // Agrupar clientes planos por gerencia
+      const planosClientes = clientesAncla.filter(c => c.tipo === 'Planos');
+      const gerenciasPlanos = {};
+
+      planosClientes.forEach(c => {
+        if (!gerenciasPlanos[c.gerencia]) gerenciasPlanos[c.gerencia] = { count: 0, volumen: 0 };
+        gerenciasPlanos[c.gerencia].count++;
+        gerenciasPlanos[c.gerencia].volumen += c.volumen;
+      });
+
+      const labels = Object.keys(gerenciasPlanos);
+      
+      // Si no hay datos, mostrar mensaje
+      if (labels.length === 0) {
+        document.getElementById('planosChartContainer').style.display = 'none';
+        document.getElementById('planosNoData').style.display = 'block';
+        return;
+      }
+      
+      document.getElementById('planosChartContainer').style.display = 'block';
+      document.getElementById('planosNoData').style.display = 'none';
+      
+      const data = Object.values(gerenciasPlanos).map(g => g.count);
+      const volumes = Object.values(gerenciasPlanos).map(g => g.volumen);
+
+      if (planosChart) {
+        planosChart.data.labels = labels;
+        planosChart.data.datasets[0].data = data;
+        planosChart.data.datasets[0].backgroundColor = coloresGrafico.slice(0, labels.length);
+        planosChart.update();
+      } else {
+        planosChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: labels,
+            datasets: [{
+              data: data,
+              backgroundColor: coloresGrafico.slice(0, labels.length),
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // Renderizar ranking
+      const rankingContainer = document.getElementById('planos-ranking');
+      rankingContainer.innerHTML = '';
+      
+      const sortedGerencias = labels
+        .map((label, idx) => ({ label, count: data[idx], volumen: volumes[idx], color: coloresGrafico[idx] }))
+        .sort((a, b) => b.volumen - a.volumen);
+
+      sortedGerencias.forEach((item, idx) => {
+        const rankDiv = document.createElement('div');
+        rankDiv.style.display = 'flex';
+        rankDiv.style.alignItems = 'center';
+        rankDiv.style.gap = '8px';
+        rankDiv.style.padding = '8px';
+        rankDiv.style.borderRadius = '6px';
+        rankDiv.style.background = `${item.color}11`;
+        rankDiv.style.border = `1px solid ${item.color}33`;
+        
+        const badgeDiv = document.createElement('div');
+        badgeDiv.style.width = '32px';
+        badgeDiv.style.height = '32px';
+        badgeDiv.style.borderRadius = '5px';
+        badgeDiv.style.background = `${item.color}22`;
+        badgeDiv.style.border = `2px solid ${item.color}`;
+        badgeDiv.style.display = 'flex';
+        badgeDiv.style.alignItems = 'center';
+        badgeDiv.style.justifyContent = 'center';
+        badgeDiv.style.fontSize = '11px';
+        badgeDiv.style.fontWeight = '700';
+        badgeDiv.style.color = item.color;
+        badgeDiv.style.flexShrink = '0';
+        badgeDiv.textContent = `#${idx + 1}`;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.style.flex = '1';
+        contentDiv.style.minWidth = '0';
+        
+        const nameSpan = document.createElement('div');
+        nameSpan.style.fontSize = '10px';
+        nameSpan.style.fontWeight = '700';
+        nameSpan.style.color = '#1f2937';
+        nameSpan.style.whiteSpace = 'nowrap';
+        nameSpan.style.overflow = 'hidden';
+        nameSpan.style.textOverflow = 'ellipsis';
+        nameSpan.textContent = item.label;
+        
+        const statsSpan = document.createElement('div');
+        statsSpan.style.fontSize = '9px';
+        statsSpan.style.color = '#9ca3af';
+        statsSpan.style.marginTop = '2px';
+        statsSpan.textContent = `${item.count} • ${item.volumen.toFixed(1)} kt`;
+        
+        contentDiv.appendChild(nameSpan);
+        contentDiv.appendChild(statsSpan);
+        
+        rankDiv.appendChild(badgeDiv);
+        rankDiv.appendChild(contentDiv);
+        rankingContainer.appendChild(rankDiv);
+      });
+    }
+
+    function updateLargosChart() {
+      const ctx = document.getElementById('largosChart');
+      if (!ctx) return;
+      
+      // Agrupar clientes largos por gerencia
+      const largosClientes = clientesAncla.filter(c => c.tipo === 'Largos');
+      const gerenciasLargos = {};
+
+      largosClientes.forEach(c => {
+        if (!gerenciasLargos[c.gerencia]) gerenciasLargos[c.gerencia] = { count: 0, volumen: 0 };
+        gerenciasLargos[c.gerencia].count++;
+        gerenciasLargos[c.gerencia].volumen += c.volumen;
+      });
+
+      const labels = Object.keys(gerenciasLargos);
+      
+      // Si no hay datos, mostrar mensaje
+      if (labels.length === 0) {
+        document.getElementById('largosChartContainer').style.display = 'none';
+        document.getElementById('largosNoData').style.display = 'block';
+        return;
+      }
+      
+      document.getElementById('largosChartContainer').style.display = 'block';
+      document.getElementById('largosNoData').style.display = 'none';
+      
+      const data = Object.values(gerenciasLargos).map(g => g.count);
+      const volumes = Object.values(gerenciasLargos).map(g => g.volumen);
+
+      if (largosChart) {
+        largosChart.data.labels = labels;
+        largosChart.data.datasets[0].data = data;
+        largosChart.data.datasets[0].backgroundColor = coloresGrafico.slice(0, labels.length);
+        largosChart.update();
+      } else {
+        largosChart = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: labels,
+            datasets: [{
+              data: data,
+              backgroundColor: coloresGrafico.slice(0, labels.length),
+              borderColor: '#ffffff',
+              borderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+              legend: { display: false }
+            }
+          }
+        });
+      }
+
+      // Renderizar ranking
+      const rankingContainer = document.getElementById('largos-ranking');
+      rankingContainer.innerHTML = '';
+      
+      const sortedGerencias = labels
+        .map((label, idx) => ({ label, count: data[idx], volumen: volumes[idx], color: coloresGrafico[idx] }))
+        .sort((a, b) => b.volumen - a.volumen);
+
+      sortedGerencias.forEach((item, idx) => {
+        const rankDiv = document.createElement('div');
+        rankDiv.style.display = 'flex';
+        rankDiv.style.alignItems = 'center';
+        rankDiv.style.gap = '8px';
+        rankDiv.style.padding = '8px';
+        rankDiv.style.borderRadius = '6px';
+        rankDiv.style.background = `${item.color}11`;
+        rankDiv.style.border = `1px solid ${item.color}33`;
+        
+        const badgeDiv = document.createElement('div');
+        badgeDiv.style.width = '32px';
+        badgeDiv.style.height = '32px';
+        badgeDiv.style.borderRadius = '5px';
+        badgeDiv.style.background = `${item.color}22`;
+        badgeDiv.style.border = `2px solid ${item.color}`;
+        badgeDiv.style.display = 'flex';
+        badgeDiv.style.alignItems = 'center';
+        badgeDiv.style.justifyContent = 'center';
+        badgeDiv.style.fontSize = '11px';
+        badgeDiv.style.fontWeight = '700';
+        badgeDiv.style.color = item.color;
+        badgeDiv.style.flexShrink = '0';
+        badgeDiv.textContent = `#${idx + 1}`;
+        
+        const contentDiv = document.createElement('div');
+        contentDiv.style.flex = '1';
+        contentDiv.style.minWidth = '0';
+        
+        const nameSpan = document.createElement('div');
+        nameSpan.style.fontSize = '10px';
+        nameSpan.style.fontWeight = '700';
+        nameSpan.style.color = '#1f2937';
+        nameSpan.style.whiteSpace = 'nowrap';
+        nameSpan.style.overflow = 'hidden';
+        nameSpan.style.textOverflow = 'ellipsis';
+        nameSpan.textContent = item.label;
+        
+        const statsSpan = document.createElement('div');
+        statsSpan.style.fontSize = '9px';
+        statsSpan.style.color = '#9ca3af';
+        statsSpan.style.marginTop = '2px';
+        statsSpan.textContent = `${item.count} • ${item.volumen.toFixed(1)} kt`;
+        
+        contentDiv.appendChild(nameSpan);
+        contentDiv.appendChild(statsSpan);
+        
+        rankDiv.appendChild(badgeDiv);
+        rankDiv.appendChild(contentDiv);
+        rankingContainer.appendChild(rankDiv);
+      });
+    }
+
+    function updateColaboradoresChart() {
+      const container = document.getElementById('areas-grid');
+      container.innerHTML = '';
+      
+      const maxEventos = Math.max(...areasData.map(a => a.eventos));
+
+      areasData.forEach((areaItem, idx) => {
+        const cardDiv = document.createElement('div');
+        cardDiv.style.display = 'flex';
+        cardDiv.style.flexDirection = 'column';
+        cardDiv.style.alignItems = 'center';
+        cardDiv.style.gap = '4px';
+        cardDiv.style.minWidth = '50px';
+        cardDiv.style.flexShrink = '0';
+        cardDiv.style.justifyContent = 'flex-end';
+        cardDiv.style.height = '180px';
+        
+        // Barra vertical con altura proporcional (crece hacia abajo)
+        const barDiv = document.createElement('div');
+        const heightPercent = (areaItem.eventos / maxEventos) * 160; // Max 160px de alto
+        barDiv.style.width = '30px';
+        barDiv.style.height = heightPercent + 'px';
+        barDiv.style.backgroundColor = coloresGrafico[idx % coloresGrafico.length];
+        barDiv.style.borderRadius = '4px 4px 0 0';
+        barDiv.style.transition = 'all 0.3s ease';
+        barDiv.style.cursor = 'pointer';
+        barDiv.style.position = 'relative';
+        barDiv.style.display = 'flex';
+        barDiv.style.alignItems = 'center';
+        barDiv.style.justifyContent = 'center';
+        
+        // Mostrar número al hover
+        const numberSpan = document.createElement('span');
+        numberSpan.style.fontSize = '10px';
+        numberSpan.style.fontWeight = '700';
+        numberSpan.style.color = 'white';
+        numberSpan.style.opacity = '0';
+        numberSpan.style.transition = 'opacity 0.2s ease';
+        numberSpan.textContent = areaItem.eventos;
+        barDiv.appendChild(numberSpan);
+        
+        barDiv.addEventListener('mouseenter', () => {
+          numberSpan.style.opacity = '1';
+        });
+        barDiv.addEventListener('mouseleave', () => {
+          numberSpan.style.opacity = '0';
+        });
+        
+        cardDiv.appendChild(barDiv);
+        
+        // Nombre del área abajo (pequeño)
+        const areaNameDiv = document.createElement('div');
+        areaNameDiv.style.fontSize = '9px';
+        areaNameDiv.style.fontWeight = '600';
+        areaNameDiv.style.color = '#1f2937';
+        areaNameDiv.style.textAlign = 'center';
+        areaNameDiv.style.maxWidth = '100%';
+        areaNameDiv.style.wordWrap = 'break-word';
+        areaNameDiv.style.lineHeight = '1.1';
+        areaNameDiv.style.minHeight = '16px';
+        areaNameDiv.textContent = areaItem.area;
+        cardDiv.appendChild(areaNameDiv);
+        
+        container.appendChild(cardDiv);
+      });
+
+      // Renderizar leyenda de planos y largos
+      renderLegendByProductType();
+    }
+
+    function renderLegendByProductType() {
+      renderClientesCardLegend();
+    }
+
+    function renderClientesCardLegend() {
+      const legendContainer = document.getElementById('clientes-legend');
+      if (!legendContainer) return;
+      
+      legendContainer.innerHTML = '';
+
+      // Título Planos
+      const planosClientes = clientesAncla.filter(c => c.tipo === 'Planos').length;
+      const planosTitle = document.createElement('div');
+      planosTitle.style.fontSize = '9px';
+      planosTitle.style.fontWeight = '700';
+      planosTitle.style.color = '#1f2937';
+      planosTitle.style.marginBottom = '3px';
+      planosTitle.style.marginTop = '0px';
+      planosTitle.textContent = `📊 Planos ${planosClientes}`;
+      legendContainer.appendChild(planosTitle);
+
+      // Título Largos
+      const largosClientes = clientesAncla.filter(c => c.tipo === 'Largos').length;
+      const largosTitle = document.createElement('div');
+      largosTitle.style.fontSize = '9px';
+      largosTitle.style.fontWeight = '700';
+      largosTitle.style.color = '#1f2937';
+      largosTitle.style.marginBottom = '3px';
+      largosTitle.style.marginTop = '6px';
+      largosTitle.textContent = `📏 Largos ${largosClientes}`;
+      legendContainer.appendChild(largosTitle);
+    }
+
+    function initializeInputs() {}
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderClientesGrid();
+      updateCharts();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9e83a53165bb5cc2',t:'MTc3NTUwODQyMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
